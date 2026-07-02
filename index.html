@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>源风 & 菲菲 · 旅行手账</title>
+  <meta name="description" content="源风和菲菲的旅行手账——记录属于我们的每一段旅途。">
+  <meta property="og:title" content="源风 & 菲菲 · 旅行手账">
+  <meta property="og:description" content="源风和菲菲的旅行手账——记录属于我们的每一段旅途。">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;600;700&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --paper: #f5e6c8;
+      --paper-dark: #e8d5b0;
+      --paper-light: #faf0e0;
+      --paper-warm: #f0dcc0;
+      --ink: #3e2723;
+      --ink-light: #6d4c41;
+      --ink-faded: #8d6e63;
+      --accent-rose: #d4738a;
+      --accent-blue: #7a9cc6;
+      --accent-gold: #c9a84c;
+      --accent-teal: #6ba3a0;
+      --tape-yellow: rgba(255, 236, 179, 0.75);
+      --tape-blue: rgba(179, 205, 224, 0.75);
+      --tape-pink: rgba(230, 190, 200, 0.75);
+      --stamp-red: #b85c4a;
+      --shadow-warm: rgba(62, 39, 35, 0.12);
+    }
+
+    body {
+      font-family: 'Noto Serif SC', serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.9;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Paper grain texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 400px 400px;
+    }
+
+    ::selection { background: var(--accent-rose); color: #fff; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--paper-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--ink-faded); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--ink-light); }
+
+    /* ===== Navigation ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(245, 230, 200, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--paper-dark);
+      transition: transform 0.3s ease;
+    }
+    nav.hidden { transform: translateY(-100%); }
+    .nav-logo {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 22px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+    .nav-logo span { color: var(--accent-rose); }
+    .nav-links { display: flex; gap: 4px; align-items: center; }
+    .nav-links a {
+      color: var(--ink-light);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      font-family: 'ZCOOL XiaoWei', cursive;
+      letter-spacing: 1px;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 50%;
+      width: 0; height: 1.5px;
+      background: var(--accent-rose);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    .nav-links a:hover::after { width: 60%; }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ===== Sections ===== */
+    section {
+      padding: 80px 24px;
+      position: relative;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-stamp {
+      display: inline-block;
+      padding: 4px 18px;
+      border: 2px solid var(--stamp-red);
+      color: var(--stamp-red);
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 14px;
+      letter-spacing: 2px;
+      transform: rotate(-2deg);
+      margin-bottom: 16px;
+      opacity: 0.8;
+    }
+    .section-title {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: clamp(36px, 8vw, 56px);
+      color: var(--ink);
+      letter-spacing: 4px;
+      line-height: 1.3;
+    }
+    .section-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 16px;
+      color: var(--ink-faded);
+      margin-top: 8px;
+      letter-spacing: 1px;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 24px 60px;
+      position: relative;
+      background: linear-gradient(180deg, var(--paper-light) 0%, var(--paper) 40%, var(--paper-warm) 100%);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--accent-rose) 0px, var(--accent-rose) 20px,
+        transparent 20px, transparent 24px,
+        var(--accent-blue) 24px, var(--accent-blue) 44px,
+        transparent 44px, transparent 48px,
+        var(--accent-gold) 48px, var(--accent-gold) 68px,
+        transparent 68px, transparent 72px
+      );
+    }
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      max-width: 700px;
+      gap: 32px;
+    }
+    .hero-icon {
+      font-size: 48px;
+      animation: floatHeart 3s ease-in-out infinite;
+    }
+    @keyframes floatHeart {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .hero-title {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: clamp(48px, 12vw, 80px);
+      line-height: 1.2;
+      letter-spacing: 6px;
+      color: var(--ink);
+    }
+    .hero-title span { color: var(--accent-rose); }
+    .hero-sub {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(18px, 3vw, 24px);
+      color: var(--ink-faded);
+      letter-spacing: 2px;
+      margin-top: -8px;
+    }
+    .hero-desc {
+      font-size: 15px;
+      color: var(--ink-light);
+      line-height: 2;
+      max-width: 480px;
+    }
+    .hero-polaroid {
+      margin-top: 16px;
+      position: relative;
+      display: inline-block;
+    }
+    .polaroid-frame {
+      background: #fff8f0;
+      padding: 10px 10px 50px 10px;
+      box-shadow: 4px 6px 20px var(--shadow-warm);
+      transform: rotate(2deg);
+      transition: all 0.4s ease;
+      display: inline-block;
+      position: relative;
+    }
+    .polaroid-frame:hover {
+      transform: rotate(0deg) scale(1.02);
+      box-shadow: 6px 8px 30px var(--shadow-warm);
+    }
+    .polaroid-frame img {
+      width: 260px;
+      max-width: 70vw;
+      height: auto;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+    }
+    .polaroid-frame .caption {
+      position: absolute;
+      bottom: 14px;
+      left: 0; right: 0;
+      text-align: center;
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 16px;
+      color: var(--ink-light);
+      letter-spacing: 1px;
+    }
+    .polaroid-tape {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 50px;
+      height: 20px;
+      background: var(--tape-yellow);
+      border-radius: 1px;
+      opacity: 0.8;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-faded);
+      font-family: 'Caveat', cursive;
+      font-size: 14px;
+      opacity: 0.6;
+    }
+    .hero-scroll-line {
+      width: 1.5px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--ink-faded), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    /* ===== Timeline / Our Story ===== */
+    #story {
+      background: var(--paper-light);
+    }
+    .timeline {
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+      padding: 20px 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 32px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--ink-faded) 0px, var(--ink-faded) 6px,
+        transparent 6px, transparent 10px
+      );
+      opacity: 0.3;
+    }
+    .timeline-item {
+      position: relative;
+      padding-left: 72px;
+      margin-bottom: 40px;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-dot {
+      position: absolute;
+      left: 24px;
+      top: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--paper-light);
+      border: 2.5px solid var(--accent-rose);
+      z-index: 1;
+    }
+    .timeline-item:nth-child(2) .timeline-dot { border-color: var(--accent-blue); }
+    .timeline-item:nth-child(3) .timeline-dot { border-color: var(--accent-gold); }
+    .timeline-item:nth-child(4) .timeline-dot { border-color: var(--accent-teal); }
+    .timeline-item:nth-child(5) .timeline-dot { border-color: var(--accent-rose); }
+    .timeline-item:nth-child(6) .timeline-dot { border-color: var(--accent-blue); }
+    .timeline-date {
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      color: var(--accent-rose);
+      font-weight: 600;
+    }
+    .timeline-item:nth-child(2) .timeline-date { color: var(--accent-blue); }
+    .timeline-item:nth-child(3) .timeline-date { color: var(--accent-gold); }
+    .timeline-item:nth-child(4) .timeline-date { color: var(--accent-teal); }
+    .timeline-item:nth-child(5) .timeline-date { color: var(--accent-rose); }
+    .timeline-item:nth-child(6) .timeline-date { color: var(--accent-blue); }
+    .timeline-title {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 22px;
+      color: var(--ink);
+      margin: 4px 0 8px;
+    }
+    .timeline-desc {
+      font-size: 14px;
+      color: var(--ink-light);
+      line-height: 1.8;
+    }
+    .timeline-tape {
+      position: absolute;
+      top: -8px;
+      left: 40px;
+      width: 40px;
+      height: 16px;
+      background: var(--tape-blue);
+      opacity: 0.5;
+      transform: rotate(-5deg);
+      border-radius: 1px;
+    }
+
+    /* ===== Travel Album ===== */
+    #album {
+      background: var(--paper-warm);
+    }
+    .masonry {
+      max-width: 960px;
+      margin: 0 auto;
+      column-count: 2;
+      column-gap: 24px;
+      padding: 0 4px;
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 20px;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      transform: rotate(var(--rot, 0deg));
+    }
+    .masonry-item:nth-child(odd) { --rot: 0.5deg; }
+    .masonry-item:nth-child(even) { --rot: -0.8deg; }
+    .masonry-item:nth-child(3n) { --rot: 1.2deg; }
+    .masonry-item:hover { --rot: 0deg; transform: scale(1.02) rotate(0deg); }
+
+    .masonry-card {
+      background: #fffcf5;
+      padding: 0;
+      box-shadow: 3px 4px 14px var(--shadow-warm);
+      border-radius: 2px;
+      position: relative;
+      transition: box-shadow 0.4s ease;
+      overflow: hidden;
+    }
+    .masonry-item:hover .masonry-card {
+      box-shadow: 5px 8px 24px var(--shadow-warm);
+    }
+    .masonry-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .masonry-body {
+      padding: 14px 16px 18px;
+    }
+    .masonry-title {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 17px;
+      color: var(--ink);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .masonry-desc {
+      font-size: 13px;
+      color: var(--ink-light);
+      line-height: 1.9;
+    }
+    .masonry-tape {
+      position: absolute;
+      top: -4px;
+      width: 36px;
+      height: 14px;
+      border-radius: 1px;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .masonry-tape.left {
+      left: 16px;
+      background: var(--tape-yellow);
+      transform: rotate(-8deg);
+    }
+    .masonry-tape.right {
+      right: 16px;
+      background: var(--tape-pink);
+      transform: rotate(6deg);
+    }
+
+    /* ===== Love Notes ===== */
+    #notes {
+      background: var(--paper-light);
+    }
+    .notes-grid {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .note-card {
+      background: #fffcf5;
+      border: 1px solid var(--paper-dark);
+      padding: 32px 36px;
+      position: relative;
+      box-shadow: 3px 4px 16px var(--shadow-warm);
+      transition: all 0.4s ease;
+      transform: rotate(var(--rot-n, 0deg));
+    }
+    .note-card:nth-child(odd) { --rot-n: -0.6deg; }
+    .note-card:nth-child(even) { --rot-n: 0.4deg; }
+    .note-card:hover {
+      transform: rotate(0deg) translateX(4px);
+      box-shadow: 5px 6px 24px var(--shadow-warm);
+      border-color: var(--accent-rose);
+    }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-family: 'Caveat', cursive;
+    }
+    .note-date {
+      color: var(--ink-faded);
+      letter-spacing: 0.5px;
+    }
+    .note-tag {
+      display: inline-block;
+      padding: 1px 12px;
+      border: 1.5px solid var(--accent-rose);
+      color: var(--accent-rose);
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 12px;
+      border-radius: 2px;
+      transform: rotate(-1deg);
+    }
+    .note-title {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 22px;
+      color: var(--ink);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    .note-excerpt {
+      font-size: 14px;
+      color: var(--ink-light);
+      line-height: 2.2;
+    }
+    .note-stamp {
+      position: absolute;
+      bottom: 16px;
+      right: 20px;
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 12px;
+      color: var(--stamp-red);
+      border: 1.5px solid var(--stamp-red);
+      padding: 2px 10px;
+      transform: rotate(8deg);
+      opacity: 0.5;
+      letter-spacing: 1px;
+    }
+    .note-tape-top {
+      position: absolute;
+      top: -6px;
+      left: 30%;
+      width: 50px;
+      height: 16px;
+      background: var(--tape-yellow);
+      opacity: 0.5;
+      transform: rotate(-2deg);
+      border-radius: 1px;
+    }
+
+    /* ===== Lightbox ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(30, 20, 10, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: min(90vw, 900px);
+      max-height: 85vh;
+      object-fit: contain;
+      box-shadow: 0 12px 60px rgba(0,0,0,0.5);
+      border-radius: 4px;
+    }
+    .lightbox-caption {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 18px;
+      color: #fff;
+      background: rgba(0,0,0,0.5);
+      padding: 6px 24px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      font-size: 32px;
+      color: #fff;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+      font-family: 'Caveat', cursive;
+      line-height: 1;
+    }
+    .lightbox-close:hover { opacity: 1; }
+
+    /* ===== Travel Diary ===== */
+    #diary {
+      background: var(--paper);
+      padding-top: 40px;
+    }
+    .diary-container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .diary-day {
+      background: #fffcf5;
+      border: 1px solid var(--paper-dark);
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      position: relative;
+      box-shadow: 2px 3px 12px var(--shadow-warm);
+      transition: all 0.3s ease;
+    }
+    .diary-day:hover {
+      box-shadow: 4px 5px 20px var(--shadow-warm);
+    }
+    .diary-day-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .diary-day-num {
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent-rose);
+      line-height: 1;
+    }
+    .diary-day-date {
+      font-family: 'Caveat', cursive;
+      font-size: 15px;
+      color: var(--ink-faded);
+    }
+    .diary-day-title {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 20px;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .diary-day-text {
+      font-size: 14px;
+      color: var(--ink-light);
+      line-height: 2.1;
+    }
+    .diary-day-text .highlight {
+      color: var(--accent-rose);
+    }
+    .diary-tape {
+      position: absolute;
+      top: -5px;
+      left: 20%;
+      width: 40px;
+      height: 14px;
+      background: var(--tape-yellow);
+      opacity: 0.4;
+      transform: rotate(-3deg);
+      border-radius: 1px;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      padding: 48px 24px;
+      border-top: 2px dashed var(--paper-dark);
+      background: var(--paper);
+    }
+    .footer-heart {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .footer-text {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 16px;
+      color: var(--ink-faded);
+      letter-spacing: 2px;
+    }
+    .footer-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 13px;
+      color: var(--ink-faded);
+      opacity: 0.6;
+      margin-top: 8px;
+    }
+
+    /* ===== Reveal Animation ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      nav { padding: 0 16px; height: 56px; }
+      .nav-links a { font-size: 12px; padding: 4px 10px; }
+      section { padding: 60px 16px; }
+      .hero { padding: 80px 16px 40px; min-height: auto; }
+
+      .masonry { column-count: 2; column-gap: 16px; }
+      .masonry-item { margin-bottom: 16px; }
+      .masonry-body { padding: 12px 14px 16px; }
+      .masonry-title { font-size: 16px; }
+      .masonry-desc { font-size: 12px; }
+
+      .note-card { padding: 24px 20px; }
+
+      .timeline::before { left: 24px; }
+      .timeline-item { padding-left: 56px; }
+      .timeline-dot { left: 16px; width: 16px; height: 16px; }
+
+      .polaroid-frame img { width: 220px; }
+      .lightbox-caption { font-size: 14px; padding: 4px 16px; white-space: normal; }
+    }
+    @media (max-width: 480px) {
+      .masonry { column-count: 1; max-width: 400px; margin: 0 auto; }
+      .masonry-body { padding: 10px 12px 14px; }
+      .hero-title { letter-spacing: 3px; }
+      .polaroid-frame img { width: 180px; }
+      .polaroid-frame { padding: 8px 8px 40px 8px; }
+      .polaroid-frame .caption { font-size: 13px; }
+      .nav-links a { font-size: 11px; padding: 3px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <a href="#" class="nav-logo">源风 <span>♥</span> 菲菲</a>
+    <div class="nav-links">
+      <a href="#story">·故事</a>
+      <a href="#album">·相册</a>
+      <a href="#notes">·情话</a>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-icon">♥</div>
+      <h1 class="hero-title">源风 <span>&</span> 菲菲</h1>
+      <p class="hero-sub">— 我们的旅行手账 —</p>
+      <p class="hero-desc">
+        把沿途的风景和身边的你，都收进这本手账里。<br>
+        每一页都是我们共同写下的故事。
+      </p>
+      <div class="hero-polaroid">
+        <div class="polaroid-frame">
+          <div class="polaroid-tape"></div>
+          <img src="1.jpg" alt="源风和菲菲">
+          <span class="caption">♥ 我们的故事</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>scroll down</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===== Our Story ===== -->
+  <section id="story">
+    <div class="section-header reveal">
+      <div class="section-stamp">✦ 珍藏 ✦</div>
+      <h2 class="section-title">我们的故事</h2>
+      <p class="section-sub">— how it all began —</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2025.08.20</div>
+        <h3 class="timeline-title">那个深夜，手机那头亮起了光</h3>
+        <p class="timeline-desc">一个普通的夏夜，躺在床上刷手机，没想到屏幕那头出现了你。从深夜聊到天亮，那一晚，我的世界开始变得不一样。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2026.04.13</div>
+        <h3 class="timeline-title">我们在一起了</h3>
+        <p class="timeline-desc">从朋友到恋人，我们走了很久。但没关系，好的感情值得等待。从这天起，你的开心就是我的开心，你的难过我来分担。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2026.05.01</div>
+        <h3 class="timeline-title">终于见到你</h3>
+        <p class="timeline-desc">聊了八个多月的手机恋人，终于在楼下见面了。见到你的那一刻，所有的紧张都消失了。你比照片上更好看，笑起来眼睛弯弯的，那一刻我就知道——是你了。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2026.06.17</div>
+        <h3 class="timeline-title">她和我舍友的密谋</h3>
+        <p class="timeline-desc">她在背后偷偷跟我舍友策划了一整天，等我下班回到宿舍，推开门——蛋糕、挂脖风扇、奶茶。她说以后的生日都有她陪着我。那一刻我觉得，这辈子就是这个人了。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2026.06.23</div>
+        <h3 class="timeline-title">乌鲁木齐 · 七天</h3>
+        <p class="timeline-desc">一句"想"就跳上了26小时的绿皮火车。七天里从城市到南山，从台球厅到植物园，全程手没松开过。走的时候三十个小时硬座回程，在火车上翻着照片，一张一张都是笑着的。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2026.07.03</div>
+        <h3 class="timeline-title">余生，请多指教</h3>
+        <p class="timeline-desc">以前觉得「永远」这个词很遥远。但现在，我想把所有的「以后」都变成「我们」。从相识到在一起到奔现，每一步都是最好的安排。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Travel Album ===== -->
+  <section id="album">
+    <div class="section-header reveal">
+      <div class="section-stamp">✦ 旅迹 ✦</div>
+      <h2 class="section-title">旅行相册</h2>
+      <p class="section-sub">— our travel memories —</p>
+    </div>
+    <div class="masonry" id="masonry-grid"></div>
+  </section>
+
+  <!-- ===== Love Notes ===== -->
+  <section id="notes">
+    <div class="section-header reveal">
+      <div class="section-stamp">✦ 私语 ✦</div>
+      <h2 class="section-title">说给菲菲的情话</h2>
+      <p class="section-sub">— words from the heart —</p>
+    </div>
+    <div class="notes-grid" id="notes-grid"></div>
+  </section>
+
+  <!-- ===== Travel Diary ===== -->
+  <section id="diary">
+    <div class="section-header reveal">
+      <div class="section-stamp">✦ 旅途 ✦</div>
+      <h2 class="section-title">旅行日记</h2>
+      <p class="section-sub">— 乌鲁木齐 · 七天六夜 —</p>
+    </div>
+    <div class="diary-container" id="diary-grid"></div>
+  </section>
+
+  <!-- ===== Lightbox ===== -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close">✕</span>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="footer-heart">♥</div>
+    <p class="footer-text">源风 & 菲菲 · 旅行手账</p>
+    <p class="footer-sub">— to be continued —</p>
+  </footer>
+
+  <script>
+    // ===== Travel Photos =====
+    const travelPhotos = [
+      {
+        src: '旅游素材/合照1.jpg',
+        title: '第一张合照，还有点小害羞',
+        desc: '你靠在我身边，我的手都不知道往哪放。后来翻看这张，发现我们俩都在偷偷笑——那种刚在一起时才有的、藏不住的甜。'
+      },
+      {
+        src: '旅游素材/合照二.jpg',
+        title: '越来越有默契了',
+        desc: '这张自然多了！你一个眼神我就知道要往哪边站。背景是这次旅行的第一站，天气很好，你笑得比阳光还灿烂。'
+      },
+      {
+        src: '旅游素材/合照三.jpg',
+        title: '走到哪拍到哪',
+        desc: '合照越拍越多，每一张都舍不得删。让路人帮忙拍的，你把头靠在我肩上，那一刻我觉得整个世界都安静下来了。'
+      },
+      {
+        src: '旅游素材/合照四.jpg',
+        title: '已经是老夫老妻模式了',
+        desc: '旅行尾声，完全没有刚开始的拘谨了。动作和笑容都那么自然，就像在一起很久很久一样。果然，旅行最能拉近距离。'
+      },
+      {
+        src: '旅游素材/偷拍菲菲.jpg',
+        title: '偷拍被抓到，追着我打了一路',
+        desc: '趁她不注意偷偷拍的。她正看着窗外出神，阳光洒在侧脸上，那个瞬间真的好美。被发现之后追着我打了一路，但她嘴角明明在笑。'
+      },
+      {
+        src: '旅游素材/打台球输给菲菲4比1.jpg',
+        title: '万万没想到，她是台球高手',
+        desc: '一上来就连赢三局，我整个人都傻了。姿势标准、瞄准精准，我在旁边活像个观众。最后比分 4:1，输得心服口服。女朋友太强了怎么办？'
+      },
+      {
+        src: '旅游素材/打台球输了，在脸上cos蓝环章鱼.jpg',
+        title: '惩罚：蓝环章鱼 cos 体验卡',
+        desc: '总比分 4:1 结束后，惩罚环节开始。规则是输一局扣三个，我输了四局，被扣了 12 个巧粉印。当然不能只有我一个人遭罪，在我的苦苦哀求下，她大发慈悲多给了我一个名额，让我在她脸上扣了四个。于是两个人顶着满脸蓝印子，在台球厅里笑得直不起腰。拍完照擦掉，但这一局——我记一辈子。'
+      },
+      {
+        src: '旅游素材/在车上给菲菲按摩.jpg',
+        title: '专业按摩师上线',
+        desc: '玩了一天她累坏了，在车上直接把腿伸到我腿上，一脸理直气壮。我认命地开始按，她嘴上说"不用不用"，但腿一点没收回去的意思。嘴上不说，身体很诚实嘛。'
+      },
+      {
+        src: '旅游素材/在车上图中两人一起睡觉.jpg',
+        title: '累到双双睡着',
+        desc: '两个人都累瘫了，靠着靠着就一起睡着了。朋友说我们连睡觉的姿势都很配。醒来发现靠在一起，对视一笑——这种默契，真好。'
+      },
+      {
+        src: '旅游素材/在野外冷，菲菲穿我的外套.jpg',
+        title: '外套给你，温暖也给你',
+        desc: '在南山，中午山里还是很凉。我看她穿得单薄，默默去把外套拿过来递给她。她接过去得意地往身上一披，还要拍照留念——那表情分明在说："看，他超爱我。" 行吧，你赢了。'
+      }
+    ];
+
+    function renderAlbum() {
+      const grid = document.getElementById('masonry-grid');
+      travelPhotos.forEach((photo, i) => {
+        const item = document.createElement('div');
+        item.className = 'masonry-item reveal';
+        item.style.transitionDelay = `${i * 0.06}s`;
+        item.innerHTML = `
+          <div class="masonry-card">
+            <div class="masonry-tape left"></div>
+            <div class="masonry-tape right"></div>
+            <img src="${photo.src}" alt="${photo.title}" loading="lazy">
+            <div class="masonry-body">
+              <div class="masonry-title">${photo.title}</div>
+              <div class="masonry-desc">${photo.desc}</div>
+            </div>
+          </div>
+        `;
+        item.addEventListener('click', () => openLightbox(photo.src, photo.title));
+        grid.appendChild(item);
+      });
+    }
+    renderAlbum();
+
+    // ===== Love Notes =====
+    const notes = [
+      {
+        date: '2025.08.20',
+        tag: '纪念日',
+        title: '那个深夜，手机那头亮起了光',
+        excerpt: '2025年8月20日，一个普通的夏夜。躺在床上刷手机，没想到屏幕那头出现了你。从深夜聊到天亮，那一晚，我的世界开始变得不一样。'
+      },
+      {
+        date: '2026.04.13',
+        tag: '纪念日',
+        title: '我们在一起了',
+        excerpt: '从朋友到恋人，我们走了很久。但没关系，好的感情值得等待。从这天起，你的开心就是我的开心，你的难过我来分担。'
+      },
+      {
+        date: '2026.05.01',
+        tag: '纪念日',
+        title: '终于见到你',
+        excerpt: '聊了八个多月的手机恋人，终于在楼下见面了。见到你的那一刻，所有的紧张都消失了。你比照片上更好看，笑起来眼睛弯弯的，那一刻我就知道——是你了。'
+      },
+      {
+        date: '2026.06.11',
+        tag: '给你',
+        title: '今天也很喜欢你',
+        excerpt: '没有什么特别的原因。就是每天早上醒来的第一时间，想到你，嘴角就忍不住上扬。喜欢这件事，藏不住的。'
+      },
+      {
+        date: '2026.06.17',
+        tag: '惊喜',
+        title: '她和我舍友的密谋',
+        excerpt: '那天我正常上班，她背着我跟我舍友偷偷谋划了一整天。等我回到宿舍，推开门——一个大蛋糕摆在桌上，旁边还放着一个挂脖风扇。因为我之前随口说过一句自己的风扇太重了，她就记在心里了。还买了奶茶，说给蛋糕解腻。她说以后的生日都有她陪着我。那一刻我觉得，这辈子就是这个人了。'
+      },
+      {
+        date: '2026.06.23',
+        tag: '旅行',
+        title: '乌鲁木齐 · 七天',
+        excerpt: '6月23号晚上，我问她想不想我，她说想。第二天我就跳上了26个小时的绿皮火车，从西安一路晃到乌鲁木齐。到站那天她在出站口等我，两个人隔着手机屏幕互相喊"腿软了"，见面那一刻紧紧抱住——七天，从城市到南山，从台球厅到植物园，从野餐到分别时三十个小时的硬座回程，全程手都没有松开过。'
+      },
+      {
+        date: '2026.07.03',
+        tag: '给你',
+        title: '余生，请多指教',
+        excerpt: '以前觉得「永远」这个词很遥远。但现在，我想把所有的「以后」都变成「我们」。从相识到在一起到奔现，每一步都是最好的安排。'
+      }
+    ];
+
+    function renderNotes() {
+      const grid = document.getElementById('notes-grid');
+      notes.forEach((note, i) => {
+        const card = document.createElement('div');
+        card.className = 'note-card reveal';
+        card.style.transitionDelay = `${i * 0.1}s`;
+        card.innerHTML = `
+          <div class="note-tape-top"></div>
+          <div class="note-meta">
+            <span class="note-date">${note.date}</span>
+            <span class="note-tag">${note.tag}</span>
+          </div>
+          <h3 class="note-title">${note.title}</h3>
+          <p class="note-excerpt">${note.excerpt}</p>
+          <div class="note-stamp">♥ 珍藏</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+    renderNotes();
+
+    // ===== Travel Diary =====
+    const diary = [
+      {
+        day: '01',
+        date: '6.24',
+        title: '26 小时的绿皮，一路向西',
+        text: '6月23号晚上，我问她："你想不想我？" 她说想。<span class="highlight">就这四个字，我第二天就跳上了西安到乌鲁木齐的绿皮火车。</span>26个小时，硬座，一路晃荡。但心里是满的，因为终点站有人等我。'
+      },
+      {
+        day: '02',
+        date: '6.25',
+        title: '出站口，腿软了',
+        text: '到乌鲁木齐站了。她在出站口等我，我走在出站通道上，两个人隔着手机疯狂发消息——"我腿软了""我也是"。<span class="highlight">见到她的那一刻，什么都不用说，直接抱住了。</span>抱了好久好久，什么疲惫都没了。去放完行李，乌鲁木齐，我来了。'
+      },
+      {
+        day: '03',
+        date: '6.26',
+        title: '抓饭拌面霸王茶姬',
+        text: '第一天正式逛乌鲁木齐！吃了香喷喷的抓饭，拌面拉得贼长，喝了想念很久的霸王茶姬。去超市采购，晚上见到了她的朋友。<span class="highlight">走在路上她会突然捏一下我的手，然后假装什么都没发生。</span>我全程嘴角就没放下来过。'
+      },
+      {
+        day: '04',
+        date: '6.27',
+        title: '南山自驾 · 全程没松手',
+        text: '我们出发去南山自驾啦！一个多小时的山路，她平时坐车必晕，今天居然一点事没有——可能是心情太好了吧。在南山上野餐，吃凉皮，各种打卡拍照。<span class="highlight">一整天手都拉在一起，就没放开过。</span>回程路上她靠在我腿上睡着了，我靠着窗户也睡着了，但两个人的手还紧紧牵着。朋友在后座偷拍了我们睡着的样子，后来看到照片，笑了好久。'
+      },
+      {
+        day: '05',
+        date: '6.28',
+        title: '植物园 · 台球大战',
+        text: '上午逛了植物园，下午去打台球。<span class="highlight">结果被她打了个 4:1，输得彻彻底底。</span>惩罚环节：输一局往脸上扣三个巧粉印。我输了四局，被扣了12个蓝印子。在我的哀求下，她大发慈悲让我也扣了她四个。两个人满脸蓝章鱼印在台球厅笑得直不起腰。晚上吃了热乎的汤饭和甜甜的西瓜，她带我去零食店买明天火车上吃的零食。<span class="highlight">她挑零食的样子，像在照顾一个小朋友。</span>'
+      },
+      {
+        day: '06',
+        date: '6.29',
+        title: '最后一天 · 舍不得',
+        text: '最后一天了。她一大早给我带了早餐，又拉着我去零食店买零食。一路上紧紧握着我的手，好像一松开我就会消失一样。中午带我去吃过油肉拌面，她自己没吃几口，全夹给我了。<span class="highlight">走之前我们在车站紧紧抱在一起，抱了很久很久。</span>然后我踏上了三十个小时的绿皮硬座回西安。车开动的那一刻，心里空落落的。但在火车上我们一直翻着手机里这几天的照片，一张一张看，每一张都是笑着的。'
+      }
+    ];
+
+    function renderDiary() {
+      const grid = document.getElementById('diary-grid');
+      diary.forEach((entry, i) => {
+        const div = document.createElement('div');
+        div.className = 'diary-day reveal';
+        div.style.transitionDelay = `${i * 0.1}s`;
+        div.innerHTML = `
+          <div class="diary-tape"></div>
+          <div class="diary-day-header">
+            <span class="diary-day-num">Day ${entry.day}</span>
+            <span class="diary-day-date">${entry.date}</span>
+          </div>
+          <h3 class="diary-day-title">${entry.title}</h3>
+          <p class="diary-day-text">${entry.text}</p>
+        `;
+        grid.appendChild(div);
+      });
+    }
+    renderDiary();
+
+    // ===== Lightbox =====
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    lightbox.addEventListener('click', closeLightbox);
+    document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // ===== Reveal Observer =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ===== Navbar hide/show =====
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      const navbar = document.getElementById('navbar');
+      if (currentScroll > lastScroll && currentScroll > 100) {
+        navbar.classList.add('hidden');
+      } else {
+        navbar.classList.remove('hidden');
+      }
+      lastScroll = currentScroll;
+    });
+
+    console.log('♥ 源风 & 菲菲 · 旅行手账 ♥');
+  </script>
+</body>
+</html>
